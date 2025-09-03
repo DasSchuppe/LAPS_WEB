@@ -1,0 +1,21 @@
+
+
+====
+
+CREATE TABLE AuditLog (
+    id INT IDENTITY PRIMARY KEY,
+    username NVARCHAR(255) NOT NULL,
+    action NVARCHAR(255) NOT NULL,
+    details NVARCHAR(MAX) NULL,
+    created_at DATETIME NOT NULL DEFAULT GETDATE()
+);
+
+-- 1. Login auf Server-Ebene erstellen
+CREATE LOGIN AuditUser WITH PASSWORD = 'TOBEEDDITED';
+
+-- 2. Benutzer in der Datenbank erstellen
+USE DeineDatenbank;  -- Hier den Namen deiner DB einsetzen
+CREATE USER AuditUser FOR LOGIN AuditUser;
+
+-- 3. Rechte auf AuditLog-Tabelle vergeben (lesen & schreiben)
+GRANT SELECT, INSERT ON dbo.AuditLog TO AuditUser;
